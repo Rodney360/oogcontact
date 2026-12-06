@@ -19,7 +19,7 @@ import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore }
 import { HOOFDMENU } from '@/content/navigatie'
 import { KnopLink } from '@/components/Knop'
 import { scrollNaarBoven, zetSoepelScrollenStil } from '@/components/Beweging'
-import type { Mededeling } from '@/lib/beheer'
+import { mededelingZichtbaar, vandaagInNederland, type Mededeling } from '@/lib/mededeling'
 
 /**
  * Of de pagina al een stukje naar beneden gescrold is.
@@ -73,9 +73,30 @@ function useGescrold(): boolean {
 }
 
 
-export function Header({ mededeling }: { mededeling: Mededeling | null }) {
+/**
+ * Of de mededeling vandaag getoond wordt.
+ *
+ * De pagina is vooraf gebouwd; de datum van dat moment geldt alleen tot de
+ * browser het overneemt. Daarna telt de echte datum van vandaag, zodat een
+ * vakantiemelding op de dag na de einddatum vanzelf weg is.
+ */
+function useZichtbareMededeling(mededeling: Mededeling | null, bouwdag: string): Mededeling | null {
+  const zichtbaar = useSyncExternalStore(
+    geenAbonnement,
+    () => (mededeling ? mededelingZichtbaar(mededeling, vandaagInNederland()) : false),
+    () => (mededeling ? mededelingZichtbaar(mededeling, bouwdag) : false),
+  )
+  return zichtbaar ? mededeling : null
+}
+
+function geenAbonnement() {
+  return () => {}
+}
+
+export function Header({ mededeling: bron, bouwdag }: { mededeling: Mededeling | null; bouwdag: string }) {
   const pad = usePathname()
   const gescrold = useGescrold()
+  const mededeling = useZichtbareMededeling(bron, bouwdag)
   /**
    * Bij elke paginawissel gaat het menu dicht.
    *

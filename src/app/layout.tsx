@@ -10,6 +10,7 @@ import { SnelleContact } from '@/components/SnelleContact'
 import { SoepelScrollen } from '@/components/Beweging'
 import { BEDRIJF } from '@/content/bedrijf'
 import { huidigeMededeling, uitzonderingen } from '@/lib/beheer'
+import { vandaagInNederland } from '@/lib/mededeling'
 import { SITE_URL, bedrijfJsonLd, JsonLd } from '@/lib/seo'
 
 /**
@@ -78,7 +79,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
 
         <SoepelScrollen />
-        <Header mededeling={huidigeMededeling()} />
+        <Header mededeling={huidigeMededeling()} bouwdag={vandaagInNederland()} />
 
         <main id="hoofd">{children}</main>
 
