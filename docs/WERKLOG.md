@@ -15,6 +15,9 @@ Nieuwste bovenaan.
   dagen en de extra dinsdag staan ook in de uitzonderingen.
 - De balk controleert de datum nu ook in de browser, zodat hij op 22 december
   vanzelf weg is zonder nieuwe build (`src/lib/mededeling.ts`).
+- Gerepareerd: het menu op de telefoon was op elke pagina behalve de homepage
+  afgekapt (de backdrop-blur van de kopbalk maakte het paneel zo hoog als de
+  balk). De blur zit nu op een eigen laag; nieuwe e2e-test op /contact/.
 - Open: de tijden op 22 december (aangenomen 9:30–17:30), zie open-punten 1.3.
 
 ## 2026-11-08 (later) · Claude (met Gerard)
