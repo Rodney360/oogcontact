@@ -136,7 +136,7 @@ meeste tegen. Dit is een extra laag, geen noodzaak.
 | **Bevestiging van de merkenlijst** | Zie hieronder. | De lijst van de oude site wordt getoond. |
 | **Land van herkomst per merk** | Het kleine label bij elk merk. | Alleen getoond waar ik het zeker weet; de rest blijft leeg. |
 | **Wat Gerda precies doet in de winkel** | Voor haar stuk op Over ons. | Zie hieronder — hier is al een antwoord voor. |
-| **Openingstijden dinsdag 22 december** | Eenmalig extra open na de sluiting van 12 t/m 21 december. | TODO: aangenomen 9:30–17:30 (net als de andere doordeweekse dagen); aanpassen in `src/content/beheer/uitzonderingen.json` als het anders is. |
+| ~~**Openingstijden dinsdag 22 december**~~ | **Binnen.** Eenmalig extra open van 10:00 tot 16:00. | Staat in `src/content/beheer/uitzonderingen.json`. |
 
 **Over de merken.** De merknamen staan al op de huidige site, dus die hoefde ik
 niet te vragen. Op de pagina Brillen en Zonnebrillen staan:

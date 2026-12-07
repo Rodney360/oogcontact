@@ -18,7 +18,7 @@ Nieuwste bovenaan.
 - Gerepareerd: het menu op de telefoon was op elke pagina behalve de homepage
   afgekapt (de backdrop-blur van de kopbalk maakte het paneel zo hoog als de
   balk). De blur zit nu op een eigen laag; nieuwe e2e-test op /contact/.
-- Open: de tijden op 22 december (aangenomen 9:30–17:30), zie open-punten 1.3.
+- Dinsdag 22 december: eenmalig open van 10:00 tot 16:00 (bevestigd door Gerard).
 
 ## 2026-11-08 (later) · Claude (met Gerard)
 
