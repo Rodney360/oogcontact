@@ -1,7 +1,7 @@
 {
-  "actief": false,
-  "tekst": "",
+  "actief": true,
+  "tekst": "Van zaterdag 12 tot en met maandag 21 december zijn we gesloten. Dinsdag 22 december zijn we eenmalig extra open.",
   "vanaf": null,
-  "totEnMet": null,
-  "link": ""
+  "totEnMet": "2026-12-21",
+  "link": "/afspraak-maken/"
 }

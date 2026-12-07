@@ -91,6 +91,29 @@ test.describe('het menu op mobiel', () => {
     }
   })
 
+  /*
+    Op elke pagina behalve de homepage heeft de balk een backdrop-blur, en
+    daardoor werd het menupaneel eerder niet schermvullend maar zo hoog als de
+    balk zelf. Op de homepage viel dat niet op; daarom hier een andere pagina.
+  */
+  test('ook op een andere pagina vult het menu het hele scherm', async ({ page }) => {
+    await page.goto('/contact/')
+    await page.getByRole('button', { name: 'Menu openen' }).click()
+    const menu = page.getByRole('navigation', { name: 'Menu' })
+    await expect(menu).toBeVisible()
+
+    const paneel = menu.locator('..')
+    const scherm = page.viewportSize()
+    if (!scherm) throw new Error('geen schermmaat')
+    const vak = await paneel.boundingBox()
+    expect(vak?.height ?? 0).toBeGreaterThanOrEqual(scherm.height - 1)
+
+    // En het bovenste onderdeel ligt niet onder de balk (of een mededeling).
+    const kop = await page.locator('header').first().boundingBox()
+    const eerste = await menu.getByRole('link').first().boundingBox()
+    expect(eerste?.y ?? 0).toBeGreaterThanOrEqual((kop?.y ?? 0) + (kop?.height ?? 0))
+  })
+
   test('Escape sluit het menu en de aandacht gaat terug naar de knop', async ({ page }) => {
     await page.goto('/')
     const knop = page.getByRole('button', { name: 'Menu openen' })

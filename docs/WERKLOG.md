@@ -8,6 +8,20 @@ Nieuwste bovenaan.
 
 ---
 
+## 2026-12-06 · Claude (met Gerard)
+
+- Vakantiebalk bovenaan de site: gesloten van 12 t/m 21 december, dinsdag 22
+  december eenmalig extra open; de balk linkt naar Afspraak maken. De gesloten
+  dagen en de extra dinsdag staan ook in de uitzonderingen.
+- De balk controleert de datum nu ook in de browser, zodat hij op 22 december
+  vanzelf weg is zonder nieuwe build (`src/lib/mededeling.ts`).
+- Gerepareerd: het menu op de telefoon was op elke pagina behalve de homepage
+  afgekapt (de backdrop-blur van de kopbalk maakte het paneel zo hoog als de
+  balk). De blur zit nu op een eigen laag; nieuwe e2e-test op /contact/.
+- Dinsdag 22 december: eenmalig open van 10:00 tot 16:00 (bevestigd door Gerard).
+- Kerst: donderdag 24 december om 16:00 dicht, vrijdag 25 en zaterdag 26
+  december gesloten. Gerard past Google zelf aan.
+
 ## 2026-11-08 (later) · Claude (met Gerard)
 
 - Homepage: de losse portretten van Gerard en Gerda zijn weg bij het verhaal;

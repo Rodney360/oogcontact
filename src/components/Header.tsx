@@ -14,12 +14,12 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
+import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type RefObject } from 'react'
 
 import { HOOFDMENU } from '@/content/navigatie'
 import { KnopLink } from '@/components/Knop'
 import { scrollNaarBoven, zetSoepelScrollenStil } from '@/components/Beweging'
-import type { Mededeling } from '@/lib/beheer'
+import { mededelingZichtbaar, vandaagInNederland, type Mededeling } from '@/lib/mededeling'
 
 /**
  * Of de pagina al een stukje naar beneden gescrold is.
@@ -73,9 +73,50 @@ function useGescrold(): boolean {
 }
 
 
-export function Header({ mededeling }: { mededeling: Mededeling | null }) {
+/**
+ * Of de mededeling vandaag getoond wordt.
+ *
+ * De pagina is vooraf gebouwd; de datum van dat moment geldt alleen tot de
+ * browser het overneemt. Daarna telt de echte datum van vandaag, zodat een
+ * vakantiemelding op de dag na de einddatum vanzelf weg is.
+ */
+function useZichtbareMededeling(mededeling: Mededeling | null, bouwdag: string): Mededeling | null {
+  const zichtbaar = useSyncExternalStore(
+    geenAbonnement,
+    () => (mededeling ? mededelingZichtbaar(mededeling, vandaagInNederland()) : false),
+    () => (mededeling ? mededelingZichtbaar(mededeling, bouwdag) : false),
+  )
+  return zichtbaar ? mededeling : null
+}
+
+function geenAbonnement() {
+  return () => {}
+}
+
+/** De hoogte van een element, bijgehouden als die verandert. Alleen nodig als `nodig`. */
+function useHoogte(ref: RefObject<HTMLElement | null>, nodig: boolean): number | null {
+  const [hoogte, setHoogte] = useState<number | null>(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!nodig || !el) {
+      setHoogte(null)
+      return
+    }
+    const meet = () => setHoogte(el.getBoundingClientRect().height)
+    meet()
+    const waarnemer = new ResizeObserver(meet)
+    waarnemer.observe(el)
+    return () => waarnemer.disconnect()
+  }, [ref, nodig])
+  return hoogte
+}
+
+export function Header({ mededeling: bron, bouwdag }: { mededeling: Mededeling | null; bouwdag: string }) {
   const pad = usePathname()
   const gescrold = useGescrold()
+  const mededeling = useZichtbareMededeling(bron, bouwdag)
+  const kopRef = useRef<HTMLElement>(null)
+  const kopHoogte = useHoogte(kopRef, mededeling !== null)
   /**
    * Bij elke paginawissel gaat het menu dicht.
    *
@@ -176,14 +217,26 @@ export function Header({ mededeling }: { mededeling: Mededeling | null }) {
     itemPad === '/' ? pad === '/' : pad.startsWith(itemPad.replace(/\/$/, ''))
 
   return (
-    <header
-      className={[
-        'fixed inset-x-0 top-0 z-50 transition-all duration-500',
-        // bg-inkt/95: op 85% schemerde elke lichte foto die eronderdoor
-        // schoof door de balk heen, en dat flikkerde achter het logo langs.
-        overHero ? 'bg-transparent' : 'bg-inkt/95 shadow-[0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl',
-      ].join(' ')}
-    >
+    <header className="fixed inset-x-0 top-0 z-50" ref={kopRef}>
+      {/*
+        De achtergrond van de balk is een eigen laag, náást het menu en niet
+        eromheen. Een element met een backdrop-filter wordt namelijk de "doos"
+        voor alles wat daarbinnen `fixed` staat. Zat de blur op <header> zelf,
+        dan was het menupaneel op een telefoon niet schermvullend maar zo hoog
+        als deze balk, en scheen de pagina erdoorheen. Op de homepage viel dat
+        niet op, want daar is de balk bovenaan doorzichtig.
+
+        bg-inkt/95: op 85% schemerde elke lichte foto die eronderdoor schoof
+        door de balk heen, en dat flikkerde achter het logo langs.
+      */}
+      <div
+        aria-hidden="true"
+        className={[
+          'pointer-events-none absolute inset-0 transition-all duration-500',
+          overHero ? 'bg-transparent' : 'bg-inkt/95 shadow-[0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl',
+        ].join(' ')}
+      />
+
       {mededeling && <Mededelingbalk mededeling={mededeling} />}
 
       {/*
@@ -347,6 +400,9 @@ export function Header({ mededeling }: { mededeling: Mededeling | null }) {
           if (e.target === e.currentTarget) setMenuOpen(false)
         }}
         className="fixed inset-0 top-0 z-40 overflow-y-auto bg-inkt/98 pb-28 pt-24 backdrop-blur-2xl lg:hidden"
+        // De onderdelen beginnen net onder de balk. Staat er een mededeling
+        // boven, dan is die balk hoger, en hoe hoog hangt af van de tekst.
+        style={kopHoogte ? { paddingTop: kopHoogte + 24 } : undefined}
       >
         <nav
           aria-label="Menu"

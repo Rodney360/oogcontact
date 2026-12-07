@@ -14,25 +14,22 @@ import mededelingBestand from '../content/beheer/mededeling.json'
 import uitzonderingenBestand from '../content/beheer/uitzonderingen.json'
 import { naarMinuten, type Uitzondering } from '../content/openingstijden.ts'
 import { MERKEN, type Merk } from '../content/merken.ts'
+import type { Mededeling } from './mededeling.ts'
 
 export const lezer = createReader(process.cwd(), keystaticConfig)
 
 /* --------------------------------------------------------------- mededeling */
 
-export type Mededeling = { tekst: string; link: string | null }
-
-/** "2026-09-16" van vandaag, in Nederlandse tijd. */
-function vandaag(): string {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Amsterdam' }).format(new Date())
-}
+export type { Mededeling }
 
 /**
- * De mededeling bovenaan de site, als die er nu hoort te staan.
+ * De mededeling bovenaan de site, als die aanstaat en een tekst heeft.
  *
- * Gaat vanzelf aan en uit op basis van de begin- en einddatum, zodat een
- * vakantiemelding niet handmatig weggehaald hoeft te worden.
+ * Of hij vandaag te zien is, hangt af van de begin- en einddatum; dat bepaalt
+ * de koptekst, en ook in de browser (zie mededeling.ts). Zo verdwijnt een
+ * vakantiemelding vanzelf, zonder dat de site opnieuw gebouwd hoeft te worden.
  */
-export function huidigeMededeling(nu: string = vandaag()): Mededeling | null {
+export function huidigeMededeling(): Mededeling | null {
   const m = mededelingBestand as {
     actief?: boolean
     tekst?: string
@@ -45,11 +42,12 @@ export function huidigeMededeling(nu: string = vandaag()): Mededeling | null {
   const tekst = (m.tekst ?? '').trim()
   if (!tekst) return null
 
-  // Datums vergelijken als tekst kan gewoon: "2026-09-16" > "2026-07-01".
-  if (m.vanaf && nu < m.vanaf) return null
-  if (m.totEnMet && nu > m.totEnMet) return null
-
-  return { tekst, link: (m.link ?? '').trim() || null }
+  return {
+    tekst,
+    link: (m.link ?? '').trim() || null,
+    vanaf: m.vanaf || null,
+    totEnMet: m.totEnMet || null,
+  }
 }
 
 /* ----------------------------------------------------------- openingstijden */
