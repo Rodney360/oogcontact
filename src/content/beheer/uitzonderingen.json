@@ -83,6 +83,27 @@
       "van": "10:00",
       "tot": "16:00",
       "reden": "Eenmalig extra open"
+    },
+    {
+      "datum": "2026-12-24",
+      "gesloten": false,
+      "van": "9:30",
+      "tot": "16:00",
+      "reden": "Kerstavond, om 16:00 dicht"
+    },
+    {
+      "datum": "2026-12-25",
+      "gesloten": true,
+      "van": "",
+      "tot": "",
+      "reden": "Eerste kerstdag"
+    },
+    {
+      "datum": "2026-12-26",
+      "gesloten": true,
+      "van": "",
+      "tot": "",
+      "reden": "Tweede kerstdag"
     }
   ]
 }

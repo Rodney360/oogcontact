@@ -19,6 +19,8 @@ Nieuwste bovenaan.
   afgekapt (de backdrop-blur van de kopbalk maakte het paneel zo hoog als de
   balk). De blur zit nu op een eigen laag; nieuwe e2e-test op /contact/.
 - Dinsdag 22 december: eenmalig open van 10:00 tot 16:00 (bevestigd door Gerard).
+- Kerst: donderdag 24 december om 16:00 dicht, vrijdag 25 en zaterdag 26
+  december gesloten. Gerard past Google zelf aan.
 
 ## 2026-11-08 (later) · Claude (met Gerard)
 
