@@ -9,8 +9,8 @@ import { Sectie, SectieKop } from '@/components/Sectie'
 import { OpeningsStatus } from '@/components/OpeningsStatus'
 import { Kaart } from '@/components/Kaart'
 import { BEDRIJF, routeLink, whatsappLink } from '@/content/bedrijf'
-import { WEEK, naarTijd } from '@/content/openingstijden'
 import type { Uitzondering } from '@/content/openingstijden'
+import { Openingstijden } from '@/components/Openingstijden'
 import type { TekstSectie } from '@/content/teksten'
 
 export function BezoekDeWinkel({
@@ -46,24 +46,7 @@ export function BezoekDeWinkel({
               <h3 className="text-kop-4">Openingstijden</h3>
               <OpeningsStatus opLicht maat="nadruk" uitzonderingen={uitzonderingen} className="mt-4" />
 
-              <table className="mt-6 w-full text-basis">
-                <caption className="alleen-voor-schermlezers">Onze openingstijden per dag</caption>
-                <tbody>
-                  {WEEK.map((dag) => {
-                    const deel = dag.dagdelen[0]
-                    return (
-                      <tr key={dag.dag} className="border-t border-ivoor-rand">
-                        <th scope="row" className="py-2.5 pr-4 text-left font-normal text-tekst-zacht">
-                          {dag.naam}
-                        </th>
-                        <td className="py-2.5 text-right tabular-nums text-tekst">
-                          {deel ? `${naarTijd(deel.van)} - ${naarTijd(deel.tot)}` : 'gesloten'}
-                        </td>
-                      </tr>
-                    )
-                  })}
-                </tbody>
-              </table>
+              <Openingstijden ondergrond="licht" uitzonderingen={uitzonderingen} className="mt-6" />
             </div>
           </Verschijnt>
 

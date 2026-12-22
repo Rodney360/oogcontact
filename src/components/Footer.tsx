@@ -7,10 +7,10 @@ import Link from 'next/link'
 import { IcoonWhatsApp } from '@/components/IcoonWhatsApp'
 import { KnopLink } from '@/components/Knop'
 import { BEDRIJF, whatsappLink, routeLink } from '@/content/bedrijf'
-import { WEEK, naarTijd } from '@/content/openingstijden'
 import { VOETMENU } from '@/content/navigatie'
 import { OpeningsStatus } from '@/components/OpeningsStatus'
 import { uitzonderingen } from '@/lib/beheer'
+import { Openingstijden } from '@/components/Openingstijden'
 
 function Kolom({ titel, items }: { titel: string; items: { naam: string; pad: string }[] }) {
   return (
@@ -108,24 +108,7 @@ export function Footer() {
               Openingstijden
             </h2>
             <OpeningsStatus className="mb-4" uitzonderingen={uitzonderingen()} />
-            <table className="w-full max-w-[18rem] text-basis">
-              <caption className="alleen-voor-schermlezers">Onze openingstijden per dag</caption>
-              <tbody>
-                {WEEK.map((dag) => {
-                  const deel = dag.dagdelen[0]
-                  return (
-                    <tr key={dag.dag} className="align-baseline">
-                      <th scope="row" className="py-1 pr-4 text-left font-normal text-tekst-licht-zacht">
-                        {dag.naam}
-                      </th>
-                      <td className="py-1 tabular-nums text-tekst-licht">
-                        {deel ? `${naarTijd(deel.van)} - ${naarTijd(deel.tot)}` : 'gesloten'}
-                      </td>
-                    </tr>
-                  )
-                })}
-              </tbody>
-            </table>
+            <Openingstijden ondergrond="donker" uitzonderingen={uitzonderingen()} className="max-w-[18rem]" />
           </div>
         </div>
 

@@ -8,6 +8,14 @@ Nieuwste bovenaan.
 
 ---
 
+## 2026-12-22 · Claude (met Gerard)
+
+- Het lijstje met openingstijden (homepage, contact, voettekst) toont nu de
+  komende zeven dagen met datum en echte tijden zodra daar een afwijkende dag
+  in zit, met de reden eronder en "Let op: deze week andere tijden" erboven.
+  Anders blijft het de vaste week. Wordt in de browser berekend
+  (`src/components/Openingstijden.tsx`, `komendeWeek` in `src/lib/openingstijden.ts`).
+
 ## 2026-12-06 · Claude (met Gerard)
 
 - Vakantiebalk bovenaan de site: gesloten van 12 t/m 21 december, dinsdag 22
