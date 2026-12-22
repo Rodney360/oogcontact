@@ -16,7 +16,7 @@ import { useEffect, useState } from 'react'
 
 import { Beeld } from '@/components/Beeld'
 import { KnopLink } from '@/components/Knop'
-import { OpeningsStatus } from '@/components/OpeningsStatus'
+import { TijdenUitklap } from '@/components/home/TijdenUitklap'
 import { BEDRIJF, whatsappLink } from '@/content/bedrijf'
 import type { Uitzondering } from '@/content/openingstijden'
 
@@ -212,7 +212,7 @@ export function Hero({ kop, inleiding, uitzonderingen }: Props) {
               ons" staat er vlak boven, dus het voegde niets toe en het nummer
               kwam op te veel plekken voorbij.
             */}
-            <OpeningsStatus maat="hero" uitzonderingen={uitzonderingen} />
+            <TijdenUitklap uitzonderingen={uitzonderingen} />
           </div>
 
           {/*

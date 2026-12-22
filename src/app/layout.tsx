@@ -79,7 +79,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
 
         <SoepelScrollen />
-        <Header mededeling={huidigeMededeling()} bouwdag={vandaagInNederland()} />
+        <Header mededeling={huidigeMededeling()} bouwdag={vandaagInNederland()} uitzonderingen={uitzonderingen()} />
 
         <main id="hoofd">{children}</main>
 

@@ -216,6 +216,16 @@
   }
 }
 
+/* De openingstijden die uitklappen (bovenaan de homepage en in de menubalk).
+   Alleen opacity: er verschuift niets. */
+@keyframes uitklap-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.uitklap-in {
+  animation: uitklap-in 220ms var(--ease-rustig) both;
+}
+
 /* ---------------------------------------------------------------------------
    Rustiger weergave
 

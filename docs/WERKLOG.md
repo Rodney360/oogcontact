@@ -8,6 +8,14 @@ Nieuwste bovenaan.
 
 ---
 
+## 2026-12-22 (later) · Claude (met Gerard)
+
+- Openingstijden zonder scrollen: de status bovenaan de homepage is een knop
+  die de tijden eronder openklapt (`TijdenUitklap`), en in de menubalk zit op
+  elke pagina een klokje met een open/dicht-stipje en een uitklapvenster
+  (`TijdenKnop`). Beide gebruiken hetzelfde lijstje als de voettekst.
+- De menutest zoekt de menuknop nu op naam; het klokje heeft ook aria-controls.
+
 ## 2026-12-22 · Claude (met Gerard)
 
 - Het lijstje met openingstijden (homepage, contact, voettekst) toont nu de

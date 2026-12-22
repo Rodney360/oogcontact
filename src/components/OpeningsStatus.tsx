@@ -28,6 +28,8 @@ type Props = {
    * Op die twee plekken moet meteen opvallen dat de winkel vandaag dicht is.
    */
   maat?: 'klein' | 'nadruk' | 'hero'
+  /** 'span' binnen een knop: daar mag geen <p> in staan. */
+  als?: 'p' | 'span'
   className?: string
 }
 
@@ -38,14 +40,11 @@ const MATEN = {
   hero: { tekst: 'text-groot font-semibold', stip: 'size-3.5' },
 } as const
 
-export function OpeningsStatus({
-  uitzonderingen = [],
-  opLicht = false,
-  maat = 'klein',
-  className = '',
-}: Props) {
-  const stijl = MATEN[maat]
-
+/**
+ * De status van dit moment, bijgewerkt elke minuut. null zolang de browser
+ * hem nog niet heeft uitgerekend.
+ */
+export function useOpeningsStatus(uitzonderingen: Uitzondering[]) {
   const [status, setStatus] = useState<ReturnType<typeof huidigeStatus> | null>(null)
 
   useEffect(() => {
@@ -56,16 +55,29 @@ export function OpeningsStatus({
     return () => clearInterval(klok)
   }, [uitzonderingen])
 
+  return status
+}
+
+export function OpeningsStatus({
+  uitzonderingen = [],
+  opLicht = false,
+  maat = 'klein',
+  als: Element = 'p',
+  className = '',
+}: Props) {
+  const stijl = MATEN[maat]
+  const status = useOpeningsStatus(uitzonderingen)
+
   if (!status) {
     return (
-      <p
+      <Element
         className={`${stijl.tekst} ${
           opLicht ? 'text-tekst-zacht' : 'text-tekst-licht-zacht'
         } ${className}`}
       >
         <span className="alleen-voor-schermlezers">De openingsstatus wordt geladen.</span>
         <span aria-hidden="true">&nbsp;</span>
-      </p>
+      </Element>
     )
   }
 
@@ -78,7 +90,7 @@ export function OpeningsStatus({
     : opLicht ? 'text-tekst-zacht' : 'text-tekst-licht-zacht'
 
   return (
-    <p
+    <Element
       className={`flex items-center gap-2.5 ${stijl.tekst} ${tekstKleur} ${className}`}
       aria-live="polite"
     >
@@ -88,6 +100,6 @@ export function OpeningsStatus({
         )}
       </span>
       <span>{status.tekst}</span>
-    </p>
+    </Element>
   )
 }

@@ -181,7 +181,10 @@ test.describe('terug met de browserknop', () => {
 test.describe('het menu weer dicht krijgen', () => {
   test.skip(({ isMobile }) => !isMobile, 'alleen op een telefoon')
 
-  const knop = (page: import('@playwright/test').Page) => page.locator('header button[aria-controls]')
+  // Op naam, want het klokje met de openingstijden is ook een knop met een
+  // uitklapvenster. De naam wisselt tussen "Menu openen" en "Menu sluiten".
+  const knop = (page: import('@playwright/test').Page) =>
+    page.locator('header').getByRole('button', { name: /^Menu (openen|sluiten)$/ })
 
   test('met dezelfde knop rechtsboven', async ({ page }) => {
     await page.goto('/')
