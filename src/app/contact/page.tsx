@@ -10,8 +10,8 @@ import { Kaart } from '@/components/Kaart'
 import { Beeld } from '@/components/Beeld'
 import { tekst } from '@/content/teksten/index'
 import { BEDRIJF, adresOpEenRegel, whatsappLink, routeLink } from '@/content/bedrijf'
-import { WEEK, naarTijd } from '@/content/openingstijden'
 import { uitzonderingen } from '@/lib/beheer'
+import { Openingstijden } from '@/components/Openingstijden'
 import { paginaMeta, JsonLd, kruimelsJsonLd } from '@/lib/seo'
 
 const T = tekst('contact')
@@ -95,24 +95,7 @@ export default function Contact() {
                 <h2 className="text-kop-3">Openingstijden</h2>
                 <OpeningsStatus opLicht uitzonderingen={afwijkendeDagen} className="mt-4" />
 
-                <table className="mt-6 w-full text-basis">
-                  <caption className="alleen-voor-schermlezers">Onze openingstijden per dag</caption>
-                  <tbody>
-                    {WEEK.map((dag) => {
-                      const deel = dag.dagdelen[0]
-                      return (
-                        <tr key={dag.dag} className="border-t border-ivoor-rand">
-                          <th scope="row" className="py-2.5 pr-4 text-left font-normal text-tekst-zacht">
-                            {dag.naam}
-                          </th>
-                          <td className="py-2.5 text-right tabular-nums text-tekst">
-                            {deel ? `${naarTijd(deel.van)} - ${naarTijd(deel.tot)}` : 'gesloten'}
-                          </td>
-                        </tr>
-                      )
-                    })}
-                  </tbody>
-                </table>
+                <Openingstijden ondergrond="licht" uitzonderingen={afwijkendeDagen} className="mt-6" />
               </div>
             </Verschijnt>
 

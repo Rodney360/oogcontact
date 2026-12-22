@@ -96,6 +96,57 @@ export function dagdelenOp(
   return { dagdelen: dagSchema(weekdagVan(isoDatum)).dagdelen, uitzondering: null }
 }
 
+/** Eén dag in het overzicht van de komende week. */
+export type WeekRegel = {
+  /** "2026-12-22" */
+  datum: string
+  /** "dinsdag 22 dec" */
+  label: string
+  dagdelen: Dagdeel[]
+  /** De reden als deze dag afwijkt van het vaste schema, anders null. */
+  afwijking: string | null
+  vandaag: boolean
+}
+
+const MAAND_KORT = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec']
+
+/** Of twee rijtjes dagdelen precies hetzelfde zijn. */
+function zelfdeDagdelen(a: Dagdeel[], b: Dagdeel[]): boolean {
+  return a.length === b.length && a.every((d, i) => d.van === b[i]?.van && d.tot === b[i]?.tot)
+}
+
+/**
+ * De komende zeven dagen, vanaf vandaag, met de tijden die dan echt gelden.
+ *
+ * Geeft null als geen van die dagen afwijkt van het vaste schema: dan is het
+ * gewone weekoverzicht gewoon juist. Een uitzondering die toevallig gelijk is
+ * aan de gewone tijden (bijvoorbeeld een gesloten maandag) telt niet mee.
+ */
+export function komendeWeek(nu: Date, uitzonderingen: Uitzondering[] = []): WeekRegel[] | null {
+  const { datum: vandaag } = inNederland(nu)
+  const regels: WeekRegel[] = []
+  let ietsAnders = false
+
+  for (let over = 0; over < 7; over += 1) {
+    const datum = datumPlus(vandaag, over)
+    const schema = dagSchema(weekdagVan(datum))
+    const { dagdelen, uitzondering } = dagdelenOp(datum, uitzonderingen)
+    const afwijkend = uitzondering !== null && !zelfdeDagdelen(dagdelen, schema.dagdelen)
+    if (afwijkend) ietsAnders = true
+
+    const [, maand, dag] = datum.split('-').map(Number)
+    regels.push({
+      datum,
+      label: `${schema.naam} ${dag} ${MAAND_KORT[(maand ?? 1) - 1]}`,
+      dagdelen,
+      afwijking: afwijkend ? (uitzondering?.reden ?? null) : null,
+      vandaag: over === 0,
+    })
+  }
+
+  return ietsAnders ? regels : null
+}
+
 export type Status =
   | { open: true; sluitOm: string; tekst: string }
   | { open: false; tekst: string; opentWeer: { datum: string; tijd: string } | null }

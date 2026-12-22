@@ -12,6 +12,7 @@ import assert from 'node:assert/strict'
 
 import {
   huidigeStatus,
+  komendeWeek,
   inNederland,
   alsSchemaOrg,
   bijzondereDagenSchemaOrg,
@@ -189,4 +190,43 @@ test('een dag met afwijkende tijden gaat mee met die tijden', () => {
 test('zonder afwijkende dagen valt er niets door te geven', () => {
   assert.deepEqual(bijzondereDagenSchemaOrg([]), [])
   assert.deepEqual(bijzondereDagenSchemaOrg(), [])
+})
+
+/* ------------------------------------------------------------ komende week */
+
+const kerst: Uitzondering[] = [
+  { datum: '2026-12-22', dagdelen: [{ van: 600, tot: 960 }], reden: 'Eenmalig extra open' },
+  { datum: '2026-12-24', dagdelen: [{ van: 570, tot: 960 }], reden: 'Kerstavond, om 16:00 dicht' },
+  { datum: '2026-12-25', dagdelen: [], reden: 'Eerste kerstdag' },
+  { datum: '2026-12-26', dagdelen: [], reden: 'Tweede kerstdag' },
+]
+
+test('de komende week toont de echte tijden als er iets afwijkt', () => {
+  const week = komendeWeek(winter('2026-12-22T09:00'), kerst)
+  assert.ok(week)
+  assert.equal(week.length, 7)
+  assert.deepEqual(
+    week.map((r) => [r.label, r.afwijking]),
+    [
+      ['dinsdag 22 dec', 'Eenmalig extra open'],
+      ['woensdag 23 dec', null],
+      ['donderdag 24 dec', 'Kerstavond, om 16:00 dicht'],
+      ['vrijdag 25 dec', 'Eerste kerstdag'],
+      ['zaterdag 26 dec', 'Tweede kerstdag'],
+      ['zondag 27 dec', null],
+      ['maandag 28 dec', null],
+    ],
+  )
+  assert.equal(week[0]?.vandaag, true)
+  assert.deepEqual(week[0]?.dagdelen, [{ van: 600, tot: 960 }])
+})
+
+test('zonder afwijking in de komende week blijft het gewone overzicht staan', () => {
+  assert.equal(komendeWeek(winter('2026-12-28T09:00'), kerst), null)
+  assert.equal(komendeWeek(winter('2026-12-02T09:00'), []), null)
+})
+
+test('een gesloten dag die toch al dicht was, telt niet als afwijking', () => {
+  const maandagDicht: Uitzondering[] = [{ datum: '2026-12-28', dagdelen: [], reden: 'Gesloten' }]
+  assert.equal(komendeWeek(winter('2026-12-23T09:00'), maandagDicht), null)
 })
