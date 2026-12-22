@@ -18,6 +18,8 @@ import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, 
 
 import { HOOFDMENU } from '@/content/navigatie'
 import { KnopLink } from '@/components/Knop'
+import { TijdenKnop } from '@/components/TijdenKnop'
+import type { Uitzondering } from '@/content/openingstijden'
 import { scrollNaarBoven, zetSoepelScrollenStil } from '@/components/Beweging'
 import { mededelingZichtbaar, vandaagInNederland, type Mededeling } from '@/lib/mededeling'
 
@@ -111,7 +113,15 @@ function useHoogte(ref: RefObject<HTMLElement | null>, nodig: boolean): number |
   return hoogte
 }
 
-export function Header({ mededeling: bron, bouwdag }: { mededeling: Mededeling | null; bouwdag: string }) {
+export function Header({
+  mededeling: bron,
+  bouwdag,
+  uitzonderingen,
+}: {
+  mededeling: Mededeling | null
+  bouwdag: string
+  uitzonderingen: Uitzondering[]
+}) {
   const pad = usePathname()
   const gescrold = useGescrold()
   const mededeling = useZichtbareMededeling(bron, bouwdag)
@@ -353,6 +363,8 @@ export function Header({ mededeling: bron, bouwdag }: { mededeling: Mededeling |
         </nav>
 
         <div className="ml-auto flex items-center gap-2 lg:ml-0">
+          <TijdenKnop uitzonderingen={uitzonderingen} />
+
           {/*
             Op een telefoon staat "Afspraak" al in de vaste balk onderin; een
             tweede knop hier kost alleen de ruimte die de naam van de winkel
