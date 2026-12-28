@@ -104,6 +104,20 @@
       "van": "",
       "tot": "",
       "reden": "Tweede kerstdag"
+    },
+    {
+      "datum": "2026-12-31",
+      "gesloten": false,
+      "van": "9:30",
+      "tot": "15:00",
+      "reden": "Oudjaarsdag, om 15:00 dicht"
+    },
+    {
+      "datum": "2027-01-01",
+      "gesloten": true,
+      "van": "",
+      "tot": "",
+      "reden": "Nieuwjaarsdag"
     }
   ]
 }
