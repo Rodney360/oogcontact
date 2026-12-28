@@ -8,6 +8,11 @@ Nieuwste bovenaan.
 
 ---
 
+## 2026-12-28 · Claude (met Gerard)
+
+- Oud en nieuw: donderdag 31 december om 15:00 dicht, vrijdag 1 januari
+  gesloten, zaterdag 2 januari gewone tijden.
+
 ## 2026-12-22 (later) · Claude (met Gerard)
 
 - Openingstijden zonder scrollen: de status bovenaan de homepage is een knop
