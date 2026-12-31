@@ -7,6 +7,9 @@
  * geladen is — zoals het beeld scherp wordt tijdens een oogmeting. De kop
  * verschijnt woord voor woord.
  *
+ * Daarna zoomt de foto heel langzaam in en weer uit, zodat er altijd wat
+ * beweging in zit, als een filmpje.
+ *
  * Er wordt alleen met `filter`, `transform` en `opacity` gewerkt, dus er
  * verspringt nooit iets. Wie minder beweging wil, ziet de foto meteen scherp en
  * de kop meteen compleet: dat regelt de CSS onderaan dit bestand.
@@ -80,11 +83,15 @@ export function Hero({ kop, inleiding, uitzonderingen }: Props) {
         vullen. Zie verder de CSS onderaan dit bestand.
       */}
       <div
-        className="hero-fotovak relative -z-20 min-h-[20svh] w-full flex-1"
+        className="hero-fotovak relative -z-20 min-h-[20svh] w-full flex-1 overflow-hidden"
         data-scherp={scherp || undefined}
       >
         <div className="hero-beeld hero-foto absolute inset-0">
-          <Beeld slot="hero-portret" sizes="100vw" prioriteit vullend />
+          {/* Een eigen laag voor het langzame in- en uitzoomen, zodat dat niet
+              botst met het scherp worden van de laag eromheen. */}
+          <div className="hero-zweef absolute inset-0">
+            <Beeld slot="hero-portret" sizes="100vw" prioriteit vullend />
+          </div>
         </div>
       </div>
 
@@ -276,6 +283,29 @@ export function Hero({ kop, inleiding, uitzonderingen }: Props) {
           transform: scale(1);
         }
 
+        /*
+          Daarna blijft de foto heel langzaam bewegen, als een filmpje: hij
+          zoomt in naar het oog en weer terug. Eén heen-en-weer duurt bijna
+          een minuut, zodat het rustig blijft en niet afleidt van de tekst.
+          Alleen transform, dus er verspringt niets. Op een telefoon (staand
+          scherm) zoomt hij minder ver: dezelfde sfeer, lichter uitgevoerd.
+        */
+        .hero-zweef {
+          transform-origin: 62% 42%;
+          animation: hero-zweef 28s ease-in-out 1.6s infinite alternate;
+          will-change: transform;
+        }
+        @keyframes hero-zweef {
+          from { transform: scale(1) translate3d(0, 0, 0); }
+          to   { transform: scale(1.06) translate3d(-0.8%, 0.6%, 0); }
+        }
+        @media (min-aspect-ratio: 1 / 1) {
+          @keyframes hero-zweef {
+            from { transform: scale(1) translate3d(0, 0, 0); }
+            to   { transform: scale(1.12) translate3d(-1.5%, 1%, 0); }
+          }
+        }
+
         /* De kop, woord voor woord. */
         .hero-woord {
           animation: hero-woord-op 800ms var(--ease-rustig) both;
@@ -302,6 +332,7 @@ export function Hero({ kop, inleiding, uitzonderingen }: Props) {
             transition: none;
           }
           .hero-woord, .hero-in { animation: none; opacity: 1; transform: none; }
+          .hero-zweef { animation: none; transform: none; }
         }
       `}</style>
     </section>

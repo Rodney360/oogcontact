@@ -8,6 +8,14 @@ Nieuwste bovenaan.
 
 ---
 
+## 2026-12-31 · Claude (met Gerard)
+
+- De foto bovenaan de homepage zoomt na het scherp worden heel langzaam in
+  naar het oog en weer terug (28 s heen, 28 s terug; alleen transform). Op een
+  staand scherm minder ver. Bij "minder beweging" staat hij stil.
+- Gevraagd: filmmateriaal van de Visioffice X+. Online niets bruikbaars voor
+  klanten gevonden; advies: Essilor om materiaal vragen of zelf filmen.
+
 ## 2026-12-28 · Claude (met Gerard)
 
 - Oud en nieuw: donderdag 31 december om 15:00 dicht, vrijdag 1 januari
